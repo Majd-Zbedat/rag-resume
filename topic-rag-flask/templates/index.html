@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body class="app">
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-root" aria-hidden="true">
+      <defs>
+        <symbol id="i-zap" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M13 2 3 14h9l-1 8 11-13h-9l1-7Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="i-file-doc" viewBox="0 0 24 24" fill="none">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24" fill="none">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none">
+          <path
+            d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path d="M5 3v4M19 17v4M3 5h4M17 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M22 4 12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-database" viewBox="0 0 24 24" fill="none">
+          <ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="2" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke="currentColor" stroke-width="2" />
+          <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" stroke="currentColor" stroke-width="2" />
+        </symbol>
+        <symbol id="i-layers-sync" viewBox="0 0 24 24" fill="none">
+          <path d="m12.83 2.18 8.36 4.47a1 1 0 0 1 0 1.78l-8.36 4.47a2 2 0 0 1-1.66 0l-8.36-4.47a1 1 0 0 1 0-1.78l8.36-4.47a2 2 0 0 1 1.66 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="m2 12 10 6 10-6M2 17l10 6 10-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-loader" viewBox="0 0 24 24" fill="none">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a class="brand" href="{{ url_for('index') }}">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24"><use href="#i-zap" /></svg>
+          </span>
+          <span class="brand-text">{{ brand_name }}</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link nav-link--active" href="{{ url_for('index') }}">Dashboard</a>
+          <a class="nav-link nav-link--muted" href="#" tabindex="-1" aria-disabled="true">History</a>
+          <a class="nav-link nav-link--muted" href="#" tabindex="-1" aria-disabled="true">Profile</a>
+        </nav>
+
+        <div class="bedrock-pill {% if has_error %}bedrock-pill--warn{% endif %}" role="status">
+          <span class="bedrock-dot"></span>
+          {% if has_error %}
+          <span>AWS Bedrock: check error</span>
+          {% else %}
+          <span>AWS Bedrock: Connected</span>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <header class="page-hero">
+        <h1 class="page-title">{{ hero_title }}</h1>
+        <p class="page-sub">{{ hero_subtitle }}</p>
+      </header>
+
+      <div class="layout-grid">
+        <div class="layout-main">
+          <form
+            class="stack-form qa-form"
+            method="post"
+            action="{{ url_for('ask') }}"
+            enctype="multipart/form-data"
+            onsubmit="this.classList.add('is-submitting'); const b=this.querySelector('.btn-analyze'); if(b) b.disabled=true;"
+          >
+            <section class="card">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-file-doc" /></svg>
+                </span>
+                <h2 class="card-title">CV Input</h2>
+              </div>
+              <label class="dropzone" id="cv-dropzone">
+                <input type="file" name="cv" accept=".pdf,.doc,.docx,application/pdf" class="dropzone-input" />
+                <span class="dropzone-inner">
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24"><use href="#i-upload" /></svg>
+                  </span>
+                  <span class="dropzone-text">
+                    Drag &amp; Drop your PDF or DOC file here <span class="dropzone-or">or</span>
+                  </span>
+                  <span class="btn-file" type="button">Select File</span>
+                  <span class="dropzone-filename" id="cv-filename" hidden></span>
+                </span>
+              </label>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="card-icon card-icon--sparkle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-sparkles" /></svg>
+                </span>
+                <h2 class="card-title">Job Description</h2>
+              </div>
+              <div class="field-wrap">
+                <textarea
+                  id="jd-input"
+                  class="jd-textarea"
+                  name="question"
+                  rows="10"
+                  required
+                  placeholder="Paste the complete job description and requirements here…"
+                >{{ question or "" }}</textarea>
+                <div class="jd-meta" id="jd-counts"><span id="cw">0 words</span> • <span id="cc">0 chars</span></div>
+              </div>
+              <p class="field-hint">Your question runs through Amazon Bedrock <code class="mono">retrieve_and_generate</code> with your Knowledge Base.</p>
+            </section>
+
+            <button type="submit" class="btn-analyze">
+              <svg class="icon-spinner spin" width="18" height="18" aria-hidden="true"><use href="#i-loader" /></svg>
+              <svg class="icon-sparkle" width="18" height="18" aria-hidden="true"><use href="#i-sparkles" /></svg>
+              <span class="btn-analyze-label">Analyze Suitability</span>
+            </button>
+          </form>
+
+          {% if error %}
+          <div class="alert alert--error" role="alert">{{ error }}</div>
+          {% endif %}
+
+          {% if answer %}
+          <section class="card card--result">
+            <div class="card-head">
+              <span class="card-icon card-icon--sparkle"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-sparkles" /></svg></span>
+              <h2 class="card-title">AI insight</h2>
+            </div>
+            <p class="result-body">{{ answer }}</p>
+          </section>
+          {% endif %}
+        </div>
+
+        <aside class="layout-side">
+          <section class="card card--tight">
+            <h2 class="side-title">System Status</h2>
+            <ul class="sys-list">
+              <li class="sys-row {% if has_error %}sys-row--bad{% endif %}">
+                <span class="sys-glyph {% if has_error %}sys-glyph--bad{% endif %}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-circle-check" /></svg></span>
+                <div>
+                  <p class="sys-name">AWS Bedrock</p>
+                  <p class="sys-state {% if has_error %}sys-state--bad{% else %}sys-state--ok{% endif %}">{{ "Error" if has_error else "Connected" }}</p>
+                </div>
+              </li>
+              <li class="sys-row">
+                <span class="sys-glyph" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-database" /></svg></span>
+                <div>
+                  <p class="sys-name">Knowledge Base</p>
+                  <p class="sys-state sys-state--ok">Active</p>
+                </div>
+              </li>
+              <li class="sys-row">
+                <span class="sys-glyph" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-layers-sync" /></svg></span>
+                <div>
+                  <p class="sys-name">Vector Sync</p>
+                  <p class="sys-state sys-state--ok">{{ "Updated" if has_answer else "Active" }}</p>
+                </div>
+              </li>
+            </ul>
+            <div class="sys-footer">
+              <p>Last sync: <strong>minutes ago</strong> (refresh after AWS sync)</p>
+              <p>Analyses today: <strong>{{ analyses_display }}</strong></p>
+            </div>
+          </section>
+          <p class="env-hint mono">KB: <span class="env-hint-strong">KNOWLEDGE_BASE_ID</span> • Region in <span class="env-hint-strong">.env</span></p>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+(function () {
+  var ta = document.getElementById("jd-input");
+  var cw = document.getElementById("cw");
+  var cc = document.getElementById("cc");
+  function counts() {
+    var t = ta.value.trim();
+    var words = t ? t.split(/\s+/).filter(Boolean).length : 0;
+    cw.textContent = words + " words";
+    cc.textContent = t.length + " chars";
+  }
+  ta.addEventListener("input", counts);
+  counts();
+
+  var dz = document.getElementById("cv-dropzone");
+  var fin = dz.querySelector('input[type="file"]');
+  var fnEl = document.getElementById("cv-filename");
+  fin.addEventListener("change", function () {
+    if (fin.files && fin.files[0]) {
+      fnEl.hidden = false;
+      fnEl.textContent = fin.files[0].name;
+    } else fnEl.hidden = true;
+  });
+})();
+    </script>
+  </body>
+</html>
