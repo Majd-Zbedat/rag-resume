@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules
+.next
+out
+
+# Env & secrets (inject at runtime with `docker run -e` or compose env_file)
+.env
+.env.*
+
+# Git & tooling
+.git
+.gitignore
+*.md
+AGENTS.md
+CLAUDE.md
+
+# Debug & OS
+npm-debug.log*
+.DS_Store
+*.pem
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
